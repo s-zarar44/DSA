@@ -11,20 +11,21 @@ class Solution {
     //     return dp[i][j] = up + left;
     // }
     public int uniquePaths(int m, int n) {
-        int[][] dp = new int[m][n];
+        int[] prev = new int[n];
+        Arrays.fill(prev, 1);
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (i == 0 || j == 0) {
-                    dp[i][j] = 1;
-                    continue;
-                }
-                int up = dp[i-1][j];
-                int left = dp[i][j-1];
+        for (int i = 1; i < m; i++) {
+            int[] curr = new int[n];
+            curr[0] = 1;
+            for (int j = 1; j < n; j++) {
+               
+                int up = prev[j];
+                int left = curr[j-1];
 
-                dp[i][j] = up + left;
+                curr[j] = up + left;
             }
+            prev = curr;
         }
-        return dp[m-1][n-1];
+        return prev[n-1];
     }
 }
